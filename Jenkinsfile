@@ -17,5 +17,11 @@ pipeline {
                 sh 'docker build -t khushi-java-app .'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sh 'docker run --rm khushi-java-app'
+            }
+        }
     }
 }
